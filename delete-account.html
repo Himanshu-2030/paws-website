@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Account — PAWS by Aurenx</title>
+  <meta name="description" content="Request deletion of your PAWS account and associated data. Published by Aurenx.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .danger-btn {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      margin-top: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+    .req-box {
+      background: #f8f5ef;
+      border: 1px solid #e7dfd1;
+      border-radius: 14px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .req-box input, .req-box textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      margin: 6px 0 12px;
+      border-radius: 10px;
+      border: 1px solid #d7cebe;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #eae3d6;
+      vertical-align: top;
+    }
+    th { font-weight: 700; }
+    .note { font-size: 13px; color: #5f5a52; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo"><img src="assets/icon.png" alt="PAWS icon"><span>PAWS</span></a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Account &amp; Data Deletion</h1>
+      <p><strong>App:</strong> PAWS<br>
+      <strong>Developer:</strong> Aurenx<br>
+      <strong>Support Contact:</strong> <a href="mailto:support@paws.app">support@paws.app</a></p>
+
+      <h2>Option 1: Delete Instantly Inside PAWS (Recommended)</h2>
+      <ol>
+        <li>Open the <strong>PAWS</strong> app on your Android device.</li>
+        <li>Tap the <strong>Me</strong> tab (bottom right).</li>
+        <li>Scroll to the <strong>Settings</strong> card and tap <strong>Delete Account</strong>.</li>
+        <li>Confirm in the dialog. Your cloud account, Google Sign-In link, and personal data are deleted immediately.</li>
+      </ol>
+      <p class="note">Local guest walking data that is not tied to your cloud account remains safely on your device unless you uninstall PAWS or clear app storage.</p>
+
+      <h2>Option 2: Request Deletion Online (No App Needed)</h2>
+      <p>If you no longer have the app installed, fill out the form below to open a pre-filled deletion request email to Aurenx Support. We verify account ownership and complete requests within <strong>7 business days</strong>.</p>
+
+      <div class="req-box">
+        <label for="email"><strong>Google Account Email used in PAWS</strong></label>
+        <input id="email" type="email" placeholder="you@gmail.com" required>
+
+        <label for="username"><strong>PAWS @username (optional)</strong></label>
+        <input id="username" type="text" placeholder="@your.handle">
+
+        <label for="reason"><strong>Notes (optional)</strong></label>
+        <textarea id="reason" rows="2" placeholder="Any extra detail to help us verify your account"></textarea>
+
+        <button class="danger-btn" type="button" onclick="sendRequest()">Submit Deletion Request</button>
+        <p id="status" class="note" style="margin-top:8px;"></p>
+      </div>
+
+      <h2>Data Deleted vs. Data Retained</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Action</th>
+            <th>Reason &amp; Retention Period</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Authentication record &amp; Google Sign-In link</td>
+            <td><strong>Deleted immediately</strong></td>
+            <td>Sessions revoked and auth user permanently removed.</td>
+          </tr>
+          <tr>
+            <td>Squad profile, display name, @username &amp; buddy appearance</td>
+            <td><strong>Deleted immediately</strong></td>
+            <td>Removed from active database &amp; friend search.</td>
+          </tr>
+          <tr>
+            <td>Friends list, requests, cheers, moments &amp; notifications</td>
+            <td><strong>Deleted immediately</strong></td>
+            <td>Cascaded and removed across all social tables.</td>
+          </tr>
+          <tr>
+            <td>Cloud-synced step totals &amp; active Season Pass state</td>
+            <td><strong>Deleted immediately</strong></td>
+            <td>Cleared upon account deletion.</td>
+          </tr>
+          <tr>
+            <td>Purchase transaction metadata (order ID, product ID, date, status)</td>
+            <td><strong>Retained (sanitized)</strong></td>
+            <td>Personal purchase tokens are cleared; order metadata is retained for up to <strong>7 years</strong> solely for tax, accounting, and legal compliance.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">For any questions about your deletion request, email <a href="mailto:support@paws.app">support@paws.app</a> with subject <em>"PAWS Account Deletion Request"</em>.</p>
+    </section>
+  </main>
+
+  <footer><div class="container">© 2026 Aurenx · PAWS</div></footer>
+
+  <script>
+    function sendRequest() {
+      const email = document.getElementById('email').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const reason = document.getElementById('reason').value.trim();
+      const status = document.getElementById('status');
+      if (!email) {
+        status.textContent = 'Please enter the Google account email linked to your PAWS account.';
+        return;
+      }
+      const subject = encodeURIComponent('PAWS Account Deletion Request');
+      const body = encodeURIComponent(
+        'Hello Aurenx Support,\n\n' +
+        'Please permanently delete my PAWS account and associated personal data.\n\n' +
+        'Google Account Email: ' + email + '\n' +
+        (username ? 'PAWS Username: ' + username + '\n' : '') +
+        (reason ? 'Notes: ' + reason + '\n' : '') +
+        '\nThank you.'
+      );
+      status.textContent = 'Opening your email app with a pre-filled deletion request…';
+      window.location.href = 'mailto:support@paws.app?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>
